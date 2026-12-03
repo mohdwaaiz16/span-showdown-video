@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Span Showdown — Explainer Video</title>
+    <meta
+      name="description"
+      content="Watch and download the 4m 30s animated linear algebra explainer video for Span Showdown."
+    />
+    <meta property="og:title" content="Span Showdown — Animated Explainer Video" />
+    <meta
+      property="og:description"
+      content="A visual walkthrough of vectors, scalars, linear combinations, span, and parallel cards."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <span class="badge">Math Project • 4m 30s Explainer</span>
+        <h1>Span Showdown</h1>
+        <p class="subtitle">
+          A visual linear algebra walkthrough: vectors, scalars, linear combinations, span, and parallel edge cases.
+        </p>
+      </header>
+
+      <section class="player-card" aria-label="Explainer video player">
+        <!-- Shown if a pre-rendered span-showdown.mp4 is placed in the root or public-site/ -->
+        <video
+          id="static-mp4"
+          class="video-frame hidden"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+
+        <!-- Built-in 4m 30s animated explainer canvas (active automatically until MP4 is uploaded) -->
+        <div id="canvas-player" class="canvas-player">
+          <canvas id="explainer-canvas" class="video-frame" width="1280" height="720"></canvas>
+
+          <div class="controls-bar">
+            <button id="play-toggle" type="button" class="btn btn-primary btn-sm">▶ Play</button>
+            <button id="restart-btn" type="button" class="btn btn-ghost btn-sm">↻ Restart</button>
+            <input
+              id="scrubber"
+              type="range"
+              min="0"
+              max="270000"
+              value="0"
+              aria-label="Seek video timeline"
+              class="scrubber"
+            />
+            <span id="time-display" class="time-display">0:00 / 4:30</span>
+          </div>
+
+          <div id="scene-pills" class="scene-pills" aria-label="Jump to scene"></div>
+        </div>
+      </section>
+
+      <section class="cta-row" aria-label="Download and game actions">
+        <button id="download-btn" type="button" class="btn btn-primary">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="download-label">Download Video</span>
+        </button>
+
+        <button id="stop-save-btn" type="button" class="btn btn-secondary hidden">
+          Stop &amp; Save Clip
+        </button>
+
+        <a
+          class="btn btn-secondary"
+          href="https://span-showdown.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Play the Game →
+        </a>
+      </section>
+
+      <div id="export-status" class="export-status hidden" role="status" aria-live="polite">
+        <span id="export-text">Recording video… 0%</span>
+        <div class="export-track">
+          <div id="export-fill" class="export-fill"></div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="player.js"></script>
+  </body>
+</html>
