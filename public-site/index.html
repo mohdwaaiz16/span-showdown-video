@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Span Showdown: Animated Explainer</title>
+    <meta
+      name="description"
+      content="Watch and download the animated 75-second linear algebra explainer for Span Showdown."
+    />
+    <meta property="og:title" content="Span Showdown: Animated Explainer" />
+    <meta
+      property="og:description"
+      content="A 75-second visual walkthrough of vectors, linear combinations, span, and parallel cards from the Span Showdown game."
+    />
+    <meta property="og:type" content="video.other" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <span class="badge">Linear Algebra Explainer</span>
+        <h1>Span Showdown: Animated Explainer</h1>
+        <p class="subtitle">
+          See how vector cards, linear combinations, span, and parallel edge cases work in 75 seconds.
+        </p>
+      </header>
+
+      <section class="player-card" aria-label="Explainer video player">
+        <video
+          class="video-frame"
+          controls
+          playsinline
+          preload="metadata"
+          src="span-showdown.mp4"
+        >
+          Your browser does not support HTML5 video. Use the download button below to save the MP4.
+        </video>
+      </section>
+
+      <section class="cta-row" aria-label="Download and game links">
+        <a
+          class="btn btn-primary"
+          href="span-showdown.mp4"
+          download="Span-Showdown-Explainer.mp4"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download Video (MP4)</span>
+          <span id="file-size" class="file-size">(MP4)</span>
+        </a>
+
+        <a
+          class="btn btn-secondary"
+          href="https://span-showdown.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Play the Game →
+        </a>
+      </section>
+    </main>
+
+    <script>
+      // Automatically display the exact MP4 file size once span-showdown.mp4 is deployed.
+      fetch('span-showdown.mp4', { method: 'HEAD' })
+        .then((res) => {
+          const bytes = Number(res.headers.get('content-length'));
+          if (res.ok && Number.isFinite(bytes) && bytes > 0) {
+            const mb = (bytes / (1024 * 1024)).toFixed(1);
+            const el = document.getElementById('file-size');
+            if (el) el.textContent = `(${mb} MB)`;
+          }
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

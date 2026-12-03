@@ -1,0 +1,28 @@
+{
+  "name": "span-showdown-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion animated explainer video for Span Showdown, a linear algebra card game.",
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render src/index.ts SpanShowdownExplainer out/span-showdown-explainer.mp4",
+    "render": "remotion render src/index.ts SpanShowdownExplainer out/span-showdown.mp4 && cp out/span-showdown.mp4 public-site/span-showdown.mp4",
+    "render:hq": "remotion render src/index.ts SpanShowdownExplainer out/span-showdown.mp4 --crf=16 && cp out/span-showdown.mp4 public-site/span-showdown.mp4",
+    "render:web": "remotion render src/index.ts SpanShowdownExplainer out/span-showdown-web.mp4 --crf=24 --scale=0.75 && cp out/span-showdown-web.mp4 public-site/span-showdown.mp4",
+    "upgrade": "remotion upgrade",
+    "test": "node --test src/__tests__/timeline.test.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
