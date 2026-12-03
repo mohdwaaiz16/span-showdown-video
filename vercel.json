@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "installCommand": "echo 'Skipping npm install for static UI'",
   "buildCommand": "echo 'Static explainer UI ready'",
   "outputDirectory": "."
 }
